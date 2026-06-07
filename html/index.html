@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//SoftQuad//DTD HoTMetaL PRO 5.0::19980626::extensions to HTML 4.0//EN" "hmpro5.dtd">
+<HTML>
+  <HEAD>
+	 <TITLE>Diccionario de la prosa castellana del rey Alfonso X</TITLE><script>
+
+var TRange=null
+
+function findString (str) {
+
+var strFound;
+var mi_frame = 'thelinks';
+
+if (navigator.appName.indexOf("Microsoft")!=-1) {
+
+	if (TRange!=null) {
+		TRange.collapse(false)
+		strFound=TRange.findText(str)
+		if (strFound) TRange.select();
+	}
+	if (TRange==null || strFound==0) {
+		TRange=self.frames['thelinks'].document.body.createTextRange()
+		strFound=TRange.findText(str)
+		if (strFound) TRange.select()
+	}
+
+}
+
+else if (navigator.appName=="Opera") {
+	alert ("El navegador Opera no puede usar este buscador")
+	return;
+}
+
+else {
+	strFound=self.frames[mi_frame].find(str);
+	if (!strFound) {
+		strFound=self.frames[mi_frame].find(str,0,1)
+		while (self.frames[mi_frame].find(str,0,1)) continue;
+	}
+
+	if (!strFound) return;
+
+}
+
+}
+</script>
+  </HEAD>  
+<frameset rows="140,*">
+ <frame src="title.htm" name="menuframe" scrolling=no marginheight="8" marginwidth="5"> 
+ <FRAMESET BORDERCOLOR="#000000" BORDER="0" COLS="25%,*"><FRAMESET
+  ROWS="85,*"><FRAME SRC="dpcax\search.htm" SCROLLING="no" NORESIZE="NORESIZE"><FRAME
+  SRC="dpcax\lemas.htm" NAME="thelinks" SCROLLING="AUTO"
+  NORESIZE="NORESIZE"></FRAMESET><FRAMESET ROWS="*" BORDERCOLOR="#000000"
+  BORDER="0"><FRAME SRC="lexicon\01.htm" NAME="theconc"
+  BORDERCOLOR="#000000" FRAMEBORDER="0" SCROLLING="AUTO"
+  NORESIZE="NORESIZE"></FRAMESET><NOFRAMES>
+  <BODY>
+	 <P><I>This document requires a browser that can view frames.</I></P>
+	 </BODY> </NOFRAMES></FRAMESET>
+</HTML>
